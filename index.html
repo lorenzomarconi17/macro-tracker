@@ -1,0 +1,892 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111715">
+  <meta name="description" content="Il tuo diario alimentare personale">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+
+  <!-- CONFIGURAZIONE PWA -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <title>Macro - Daily Tracker</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Macro Home">
+        <span class="brand-icon">M</span>
+        <span>MACRO<span class="brand-dot">.</span></span>
+      </a>
+
+      <div class="topbar-right">
+        <span class="today-label" id="today-label">OGGI</span>
+        <button class="icon-button" id="settings-shortcut" aria-label="Impostazioni">⚙</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <!-- HOME -->
+      <section class="page active" id="page-home">
+
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">IL TUO RIEPILOGO</p>
+            <h1>Buongiorno<span class="heading-dot">.</span></h1>
+            <p class="subheading">Ecco come sta andando la tua giornata.</p>
+          </div>
+        </div>
+
+        <!-- CALORIE -->
+        <div class="calorie-card">
+          <div class="card-topline">
+            <span class="card-label">CALORIE CONSUMATE</span>
+            <span class="live-dot">● OGGI</span>
+          </div>
+
+          <div class="calorie-numbers">
+            <strong id="calories-consumed">0</strong>
+            <span>/ <span id="calories-target">2.400</span> kcal</span>
+          </div>
+
+          <div class="progress-track calorie-track">
+            <div class="progress-fill calorie-fill" id="calories-progress" style="width:0%"></div>
+          </div>
+
+          <div class="calorie-footer">
+            <span id="calories-percentage">0% completato</span>
+            <span id="calories-remaining">2.400 kcal rimanenti</span>
+          </div>
+        </div>
+
+        <!-- MACRONUTRIENTI -->
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">IL TUO EQUILIBRIO</p>
+            <h2>Macronutrienti</h2>
+          </div>
+          <span class="small-muted">Obiettivi giornalieri</span>
+        </div>
+
+        <div class="macro-grid">
+
+          <article class="macro-card">
+            <div class="macro-icon protein-icon">P</div>
+            <span class="macro-name">Proteine</span>
+            <strong id="protein-consumed">0 <small>g</small></strong>
+            <span class="macro-target">di <span id="protein-target">150</span> g</span>
+            <div class="progress-track">
+              <div class="progress-fill protein-fill" id="protein-progress" style="width:0%"></div>
+            </div>
+          </article>
+
+          <article class="macro-card">
+            <div class="macro-icon carbs-icon">C</div>
+            <span class="macro-name">Carboidrati</span>
+            <strong id="carbs-consumed">0 <small>g</small></strong>
+            <span class="macro-target">di <span id="carbs-target">280</span> g</span>
+            <div class="progress-track">
+              <div class="progress-fill carbs-fill" id="carbs-progress" style="width:0%"></div>
+            </div>
+          </article>
+
+          <article class="macro-card">
+            <div class="macro-icon fats-icon">G</div>
+            <span class="macro-name">Grassi</span>
+            <strong id="fats-consumed">0 <small>g</small></strong>
+            <span class="macro-target">di <span id="fats-target">75</span> g</span>
+            <div class="progress-track">
+              <div class="progress-fill fats-fill" id="fats-progress" style="width:0%"></div>
+            </div>
+          </article>
+
+          <article class="macro-card">
+            <div class="macro-icon fiber-icon">F</div>
+            <span class="macro-name">Fibre</span>
+            <strong id="fiber-consumed">0 <small>g</small></strong>
+            <span class="macro-target">di <span id="fiber-target">30</span> g</span>
+            <div class="progress-track">
+              <div class="progress-fill fiber-fill" id="fiber-progress" style="width:0%"></div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- PASTI -->
+        <div class="section-heading meals-heading">
+          <div>
+            <p class="eyebrow">DIARIO ALIMENTARE</p>
+            <h2>I tuoi pasti</h2>
+          </div>
+          <button class="text-button" data-page="diary">Vedi diario ↗</button>
+        </div>
+
+
+<div class="meal-list" id="home-meal-list">
+
+  <article class="meal-card">
+    <div class="meal-emoji">☀</div>
+    <div class="meal-info">
+      <strong>Colazione</strong>
+      <span>Nessun alimento inserito</span>
+    </div>
+    <div class="meal-action">—</div>
+  </article>
+
+  <article class="meal-card">
+    <div class="meal-emoji">◉</div>
+    <div class="meal-info">
+      <strong>Pranzo</strong>
+      <span>Nessun alimento inserito</span>
+    </div>
+    <div class="meal-action">—</div>
+  </article>
+
+  <article class="meal-card">
+    <div class="meal-emoji">☾</div>
+    <div class="meal-info">
+      <strong>Cena</strong>
+      <span>Nessun alimento inserito</span>
+    </div>
+    <div class="meal-action">—</div>
+  </article>
+
+  <article class="meal-card">
+    <div class="meal-emoji">✳</div>
+    <div class="meal-info">
+      <strong>Spuntini</strong>
+      <span>Nessun alimento inserito</span>
+    </div>
+    <div class="meal-action">—</div>
+  </article>
+
+</div>
+
+
+        <button class="primary-button add-meal-button" data-page="diary">
+          <span>＋</span> Aggiungi un alimento
+        </button>
+
+        <!-- ACQUA -->
+        <div class="water-card">
+          <div class="water-heading">
+            <div>
+              <p class="eyebrow">IDRATAZIONE</p>
+              <h2>Acqua</h2>
+            </div>
+            <span class="water-emoji">◉</span>
+          </div>
+
+          <div class="water-numbers">
+            <strong id="water-consumed">0 ml</strong>
+            <span>/ <span id="water-target">2.000</span> ml</span>
+          </div>
+
+          <div class="water-actions">
+            <button class="secondary-button water-add" data-amount="250">＋ 250 ml</button>
+            <button class="secondary-button water-add" data-amount="500">＋ 500 ml</button>
+          </div>
+        </div>
+
+      </section>
+      
+
+<!-- DIARIO E DATABASE ALIMENTARE -->
+<section class="page" id="page-diary">
+
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">LA TUA ALIMENTAZIONE</p>
+      <h1>Diario<span class="heading-dot">.</span></h1>
+      <p class="subheading">Gestisci la tua libreria alimentare.</p>
+    </div>
+  </div>
+
+  <!-- =====================================
+       DIARIO ALIMENTARE GIORNALIERO
+  ====================================== -->
+
+  <div class="daily-diary">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">TRACCIAMENTO GIORNALIERO</p>
+        <h2>La tua giornata</h2>
+      </div>
+    </div>
+
+    <div class="diary-date-card">
+      <label for="diary-date">Seleziona la giornata</label>
+      <input type="date" id="diary-date">
+    </div>
+
+    <div class="diary-entry-card">
+      <div>
+        <p class="eyebrow">NUOVA REGISTRAZIONE</p>
+        <h2>Aggiungi un alimento</h2>
+        <p class="subheading">Registra quello che hai mangiato.</p>
+      </div>
+
+      <form id="diary-entry-form">
+
+        <label for="diary-meal">Momento della giornata</label>
+        <select id="diary-meal" required>
+          <option value="breakfast">☀ Colazione</option>
+          <option value="lunch">◉ Pranzo</option>
+          <option value="dinner">☾ Cena</option>
+          <option value="snack">✳ Spuntino</option>
+        </select>
+
+        <label for="diary-food">Alimento</label>
+        <select id="diary-food" required>
+          <option value="">Seleziona un alimento...</option>
+        </select>
+
+        <label for="diary-quantity">Quantità (grammi)</label>
+        <input
+          type="number"
+          id="diary-quantity"
+          min="0.1"
+          max="10000"
+          step="0.1"
+          placeholder="Es. 100"
+          required
+        >
+
+        <div id="diary-preview" class="diary-preview">
+          <p class="eyebrow">ANTEPRIMA NUTRIZIONALE</p>
+          <div class="diary-preview-grid">
+            <div><span>Calorie</span><strong id="preview-calories">0 kcal</strong></div>
+            <div><span>Proteine</span><strong id="preview-protein">0 g</strong></div>
+            <div><span>Carboidrati</span><strong id="preview-carbs">0 g</strong></div>
+            <div><span>Grassi</span><strong id="preview-fats">0 g</strong></div>
+            <div><span>Fibre</span><strong id="preview-fiber">0 g</strong></div>
+          </div>
+        </div>
+
+        <button type="submit" class="primary-button" id="save-diary-entry">
+          ＋ Registra alimento
+        </button>
+
+        <p id="diary-message" class="goals-message" aria-live="polite"></p>
+
+      </form>
+    </div>
+
+    <!-- RIEPILOGO GIORNALIERO -->
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">IL TUO CONSUMO</p>
+        <h2>Riepilogo giornaliero</h2>
+      </div>
+    </div>
+
+    <div class="diary-summary-card">
+      <div class="diary-summary-calories">
+        <span>Calorie totali</span>
+        <strong id="diary-total-calories">0 kcal</strong>
+      </div>
+
+      <div class="diary-summary-grid">
+        <div><span>Proteine</span><strong id="diary-total-protein">0 g</strong></div>
+        <div><span>Carboidrati</span><strong id="diary-total-carbs">0 g</strong></div>
+        <div><span>Grassi</span><strong id="diary-total-fats">0 g</strong></div>
+        <div><span>Fibre</span><strong id="diary-total-fiber">0 g</strong></div>
+      </div>
+    </div>
+
+    <!-- LISTA PASTI -->
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">REGISTRAZIONI</p>
+        <h2>I tuoi pasti</h2>
+      </div>
+    </div>
+
+    <div id="diary-meals" class="diary-meals">
+      <div class="placeholder-card">
+        <div class="placeholder-icon">＋</div>
+        <h2>Nessun alimento registrato</h2>
+        <p>Inizia aggiungendo il primo alimento della tua giornata.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =====================================
+       PASTI PREFERITI
+  ====================================== -->
+
+  <div class="favorite-meals-section">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">LA TUA LIBRERIA PERSONALE</p>
+        <h2>Pasti preferiti</h2>
+        <p class="subheading">
+          Salva le tue combinazioni e registrale rapidamente nel diario.
+        </p>
+      </div>
+      <span id="favorite-meal-count" class="small-muted">0 pasti</span>
+    </div>
+
+    <!-- PULSANTE CREAZIONE -->
+
+    <button
+      type="button"
+      class="primary-button"
+      id="show-favorite-meal-form"
+    >
+      ＋ Crea un pasto preferito
+    </button>
+
+    <!-- MODULO CREAZIONE PASTO -->
+
+    <form id="favorite-meal-form" class="food-form" hidden>
+
+      <div class="settings-section">
+
+        <div>
+          <p class="eyebrow">NUOVO PASTO</p>
+          <h2>Informazioni generali</h2>
+        </div>
+
+        <label for="favorite-meal-name">Nome del pasto</label>
+        <input
+          type="text"
+          id="favorite-meal-name"
+          maxlength="80"
+          placeholder="Es. Colazione proteica"
+          required
+        >
+
+        <label for="favorite-meal-description">Descrizione (facoltativa)</label>
+        <input
+          type="text"
+          id="favorite-meal-description"
+          maxlength="150"
+          placeholder="Es. La mia colazione abituale"
+        >
+
+      </div>
+
+      <!-- SELEZIONE INGREDIENTI -->
+
+      <div class="settings-section">
+
+        <div>
+          <p class="eyebrow">COMPOSIZIONE</p>
+          <h2>Ingredienti</h2>
+          <p class="subheading">
+            Aggiungi gli alimenti dal tuo database personale.
+          </p>
+        </div>
+
+        <label for="favorite-food-select">Seleziona alimento</label>
+        <select id="favorite-food-select">
+          <option value="">Seleziona un alimento...</option>
+        </select>
+
+        <label for="favorite-food-quantity">Quantità (grammi)</label>
+        <input
+          type="number"
+          id="favorite-food-quantity"
+          min="0.1"
+          max="10000"
+          step="0.1"
+          placeholder="Es. 100"
+        >
+
+        <button
+          type="button"
+          class="secondary-button"
+          id="add-favorite-food"
+        >
+          ＋ Aggiungi ingrediente
+        </button>
+
+        <div id="favorite-ingredients-list" class="food-list">
+          <div class="placeholder-card">
+            <h2>Nessun ingrediente</h2>
+            <p>Seleziona un alimento per iniziare a comporre il pasto.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIEPILOGO NUTRIZIONALE -->
+
+      <div class="settings-section">
+
+        <div>
+          <p class="eyebrow">VALORI NUTRIZIONALI</p>
+          <h2>Riepilogo del pasto</h2>
+        </div>
+
+        <div class="diary-preview" id="favorite-meal-preview">
+
+          <div class="diary-preview-grid">
+
+            <div>
+              <span>Calorie</span>
+              <strong id="favorite-total-calories">0 kcal</strong>
+            </div>
+
+            <div>
+              <span>Proteine</span>
+              <strong id="favorite-total-protein">0 g</strong>
+            </div>
+
+            <div>
+              <span>Carboidrati</span>
+              <strong id="favorite-total-carbs">0 g</strong>
+            </div>
+
+            <div>
+              <span>Grassi</span>
+              <strong id="favorite-total-fats">0 g</strong>
+            </div>
+
+            <div>
+              <span>Fibre</span>
+              <strong id="favorite-total-fiber">0 g</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <button
+        type="submit"
+        class="primary-button save-goals"
+        id="save-favorite-meal"
+      >
+        Salva pasto preferito
+      </button>
+
+      <button
+        type="button"
+        class="secondary-button cancel-food"
+        id="cancel-favorite-meal"
+      >
+        Annulla
+      </button>
+
+      <p
+        id="favorite-meal-message"
+        class="goals-message"
+        aria-live="polite"
+      ></p>
+
+    </form>
+
+    <!-- ELENCO PASTI PREFERITI -->
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">LE TUE COMBINAZIONI</p>
+        <h2>Pasti salvati</h2>
+      </div>
+    </div>
+
+    <div id="favorite-meals-list" class="food-list">
+
+      <div class="placeholder-card" id="empty-favorite-meals">
+        <div class="placeholder-icon">♡</div>
+        <h2>Nessun pasto salvato</h2>
+        <p>
+          Crea il tuo primo pasto preferito per velocizzare
+          il tracciamento alimentare.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =====================================
+       DATABASE ALIMENTARE
+  ====================================== -->
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">DATABASE PERSONALE</p>
+      <h2>I miei alimenti</h2>
+    </div>
+    <span id="food-count" class="small-muted">0 alimenti</span>
+  </div>
+
+  <!-- RICERCA -->
+
+  <div class="food-search">
+    <span>⌕</span>
+    <input
+      type="search"
+      id="food-search"
+      placeholder="Cerca un alimento..."
+      autocomplete="off"
+    >
+  </div>
+
+  <button
+    type="button"
+    class="primary-button add-meal-button"
+    id="show-food-form"
+  >
+    ＋ Aggiungi un nuovo alimento
+  </button>
+
+  <!-- MODULO NUOVO ALIMENTO -->
+
+  <form id="food-form" class="food-form" hidden>
+
+    <div class="settings-section">
+
+      <div>
+        <p class="eyebrow">NUOVO ELEMENTO</p>
+        <h2>Informazioni generali</h2>
+      </div>
+
+      <label for="food-name">Nome alimento</label>
+      <input
+        type="text"
+        id="food-name"
+        placeholder="Es. Pasta secca"
+        maxlength="80"
+        required
+      >
+
+      <label for="food-category">Categoria</label>
+      <select id="food-category" required>
+        <option value="Cereali">Cereali e derivati</option>
+        <option value="Carne">Carne</option>
+        <option value="Pesce">Pesce</option>
+        <option value="Latticini">Latte e latticini</option>
+        <option value="Frutta">Frutta</option>
+        <option value="Verdura">Verdura</option>
+        <option value="Legumi">Legumi</option>
+        <option value="Uova">Uova</option>
+        <option value="Condimenti">Condimenti e oli</option>
+        <option value="Altro">Altro</option>
+      </select>
+
+    </div>
+
+    <div class="settings-section">
+
+      <div>
+        <p class="eyebrow">VALORI NUTRIZIONALI</p>
+        <h2>Per 100 grammi</h2>
+        <p class="subheading">
+          Inserisci i valori riportati sulla confezione o sulla fonte nutrizionale.
+        </p>
+      </div>
+
+      <label for="food-calories">Calorie (kcal)</label>
+      <input type="number" id="food-calories"
+        min="0" max="1000" step="0.1" placeholder="350" required>
+
+      <label for="food-protein">Proteine (g)</label>
+      <input type="number" id="food-protein"
+        min="0" max="100" step="0.1" placeholder="13" required>
+
+      <label for="food-carbs">Carboidrati (g)</label>
+      <input type="number" id="food-carbs"
+        min="0" max="100" step="0.1" placeholder="70" required>
+
+      <label for="food-fats">Grassi (g)</label>
+      <input type="number" id="food-fats"
+        min="0" max="100" step="0.1" placeholder="2" required>
+
+      <label for="food-fiber">Fibre (g)</label>
+      <input type="number" id="food-fiber"
+        min="0" max="100" step="0.1" placeholder="3" required>
+
+    </div>
+
+    <button type="submit" class="primary-button save-goals">
+      Salva alimento
+    </button>
+
+    <button
+      type="button"
+      class="secondary-button cancel-food"
+      id="cancel-food-form"
+    >
+      Annulla
+    </button>
+
+    <p id="food-message" class="goals-message" aria-live="polite"></p>
+
+  </form>
+
+  <!-- LISTA ALIMENTI -->
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">LA TUA LIBRERIA</p>
+      <h2>Alimenti salvati</h2>
+    </div>
+  </div>
+
+  <div id="food-list" class="food-list">
+
+    <div class="placeholder-card" id="empty-food-list">
+      <div class="placeholder-icon">＋</div>
+      <h2>La tua libreria è vuota</h2>
+      <p>
+        Aggiungi il tuo primo alimento per iniziare a costruire
+        il database personale.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+   
+<!-- PROGRESSI -->
+<section class="page" id="page-progress">
+
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">IL TUO PERCORSO</p>
+      <h1>Progressi<span class="heading-dot">.</span></h1>
+      <p class="subheading">Monitora i tuoi risultati nel tempo.</p>
+    </div>
+  </div>
+
+  <!-- STORICO DEL PESO -->
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">MONITORAGGIO CORPOREO</p>
+      <h2>Il tuo peso</h2>
+      <p class="subheading">
+        Registra il tuo peso e osserva come cambia nel tempo.
+      </p>
+    </div>
+  </div>
+
+  <!-- REGISTRAZIONE PESO -->
+
+  <div class="settings-section">
+
+    <form id="weight-form" class="food-form">
+
+      <label for="weight-date">Data della misurazione</label>
+      <input
+        type="date"
+        id="weight-date"
+        required
+      >
+
+      <label for="weight-value">Peso corporeo (kg)</label>
+      <input
+        type="number"
+        id="weight-value"
+        min="1"
+        max="500"
+        step="0.1"
+        placeholder="Es. 72.5"
+        required
+      >
+
+      <button type="submit" class="primary-button">
+        ＋ Registra peso
+      </button>
+
+      <p
+        id="weight-message"
+        class="goals-message"
+        aria-live="polite"
+      ></p>
+
+    </form>
+
+  </div>
+
+
+  <!-- STATISTICHE DEL PESO -->
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">I TUOI RISULTATI</p>
+      <h2>Andamento corporeo</h2>
+    </div>
+  </div>
+
+  <div class="macro-grid">
+
+    <article class="macro-card">
+      <div class="macro-icon protein-icon">↗</div>
+      <span class="macro-name">Peso attuale</span>
+      <strong id="current-weight">-- <small>kg</small></strong>
+      <span class="macro-target">Ultima misurazione</span>
+    </article>
+
+    <article class="macro-card">
+      <div class="macro-icon carbs-icon">Δ</div>
+      <span class="macro-name">Variazione totale</span>
+      <strong id="weight-change">-- <small>kg</small></strong>
+      <span class="macro-target">Dalla prima misurazione</span>
+    </article>
+
+  </div>
+
+  <!-- GRAFICO PESO -->
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">STORICO VISIVO</p>
+      <h2>Il tuo andamento</h2>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div id="weight-chart">
+      <p class="subheading">
+        Registra almeno due misurazioni per visualizzare il grafico.
+      </p>
+    </div>
+  </div>
+
+  <!-- STORICO MISURAZIONI -->
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">IL TUO STORICO</p>
+      <h2>Le tue misurazioni</h2>
+    </div>
+  </div>
+
+  <div id="weight-history" class="food-list">
+
+    <div class="placeholder-card">
+      <div class="placeholder-icon">↗</div>
+      <h2>Nessuna misurazione</h2>
+      <p>
+        Registra il tuo primo peso per iniziare a monitorare
+        i tuoi progressi.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+      <!-- PROFILO E OBIETTIVI -->
+      <section class="page" id="page-profile">
+
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">PERSONALIZZAZIONE</p>
+            <h1>Profilo<span class="heading-dot">.</span></h1>
+            <p class="subheading">Configura i tuoi obiettivi nutrizionali.</p>
+          </div>
+        </div>
+
+        <form id="goals-form" class="goals-form">
+
+          <div class="settings-section">
+            <p class="eyebrow">ENERGIA</p>
+            <h2>Obiettivo calorico</h2>
+
+            <label for="goal-calories">Calorie giornaliere (kcal)</label>
+            <input type="number" id="goal-calories" min="1" max="10000" required>
+          </div>
+
+          <div class="settings-section">
+            <p class="eyebrow">MACRONUTRIENTI</p>
+            <h2>I tuoi target</h2>
+
+            <label for="goal-protein">Proteine (g)</label>
+            <input type="number" id="goal-protein" min="0" max="1000" required>
+
+            <label for="goal-carbs">Carboidrati (g)</label>
+            <input type="number" id="goal-carbs" min="0" max="1000" required>
+
+            <label for="goal-fats">Grassi (g)</label>
+            <input type="number" id="goal-fats" min="0" max="1000" required>
+
+            <label for="goal-fiber">Fibre (g)</label>
+            <input type="number" id="goal-fiber" min="0" max="200" required>
+          </div>
+
+          <div class="settings-section">
+            <p class="eyebrow">IDRATAZIONE</p>
+            <h2>Obiettivo acqua</h2>
+
+            <label for="goal-water">Acqua giornaliera (ml)</label>
+            <input type="number" id="goal-water" min="1" max="10000" required>
+          </div>
+
+          <button type="submit" class="primary-button save-goals">
+            Salva i miei obiettivi
+          </button>
+
+          <p id="goals-message" class="goals-message" aria-live="polite"></p>
+
+        </form>
+
+      </section>
+
+    </main>
+
+    <!-- NAVIGAZIONE INFERIORE -->
+    <nav class="bottom-nav" aria-label="Navigazione principale">
+
+      <button class="nav-item active" data-page="home">
+        <span class="nav-icon">⌂</span>
+        <span>Home</span>
+      </button>
+
+      <button class="nav-item" data-page="diary">
+        <span class="nav-icon">▤</span>
+        <span>Diario</span>
+      </button>
+
+      <button class="nav-item" data-page="progress">
+        <span class="nav-icon">↗</span>
+        <span>Progressi</span>
+      </button>
+
+      <button class="nav-item" data-page="profile">
+        <span class="nav-icon">◉</span>
+        <span>Profilo</span>
+      </button>
+
+    </nav>
+
+  </div>
+
+</body>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js")
+        .then((registration) => {
+          console.log("Macro Tracker: Service Worker attivo!", registration);
+        })
+        .catch((error) => {
+          console.error("Errore Service Worker:", error);
+        });
+    });
+  }
+</script>
+</html>

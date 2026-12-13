@@ -1,0 +1,1061 @@
+
+/* =====================================
+   MACRO TRACKER - DESIGN SYSTEM
+===================================== */
+
+:root {
+  --bg: #111715;
+  --surface: #19211D;
+  --surface-light: #202B25;
+  --border: #2A3730;
+  --primary: #9CC8AA;
+  --primary-dark: #6D9E7D;
+  --text: #E7EDE9;
+  --muted: #91A097;
+  --protein: #8EC9FF;
+  --carbs: #E9B878;
+  --fats: #C4A0E8;
+  --fiber: #9CC8AA;
+  --radius: 18px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 760px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-bottom: 105px;
+}
+
+/* HEADER */
+
+.topbar {
+  height: 72px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--bg);
+  font-weight: 900;
+  font-size: 18px;
+}
+
+.brand-dot,
+.heading-dot {
+  color: var(--primary);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.today-label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.icon-button {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  font-size: 18px;
+}
+
+/* CONTENT */
+
+.main-content {
+  padding: 30px 24px;
+}
+
+.page {
+  display: none;
+  animation: appear 0.25s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-heading {
+  margin-bottom: 25px;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: -1.2px;
+}
+
+.subheading {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 9px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 32px 0 16px;
+}
+
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.4px;
+}
+
+.small-muted {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* CALORIE CARD */
+
+.calorie-card {
+  background: linear-gradient(135deg, #26382D, #1B2921);
+  border: 1px solid #354C3D;
+  border-radius: 22px;
+  padding: 23px;
+  margin-bottom: 30px;
+}
+
+.card-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-label {
+  color: #B5C9BA;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.live-dot {
+  color: var(--primary);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.calorie-numbers {
+  margin: 23px 0 18px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.calorie-numbers strong {
+  font-size: 49px;
+  letter-spacing: -2px;
+}
+
+.calorie-numbers span {
+  color: #B5C9BA;
+  font-size: 13px;
+}
+
+.progress-track {
+  height: 6px;
+  border-radius: 20px;
+  background: #35433B;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.calorie-fill {
+  background: var(--primary);
+}
+
+.calorie-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #AABCAF;
+  font-size: 10px;
+  margin-top: 12px;
+}
+
+/* MACRONUTRIENTI */
+
+.macro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.macro-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.macro-icon {
+  width: 29px;
+  height: 29px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.protein-icon {
+  background: #263D50;
+  color: var(--protein);
+}
+
+.carbs-icon {
+  background: #453722;
+  color: var(--carbs);
+}
+
+.fats-icon {
+  background: #3B3049;
+  color: var(--fats);
+}
+
+.fiber-icon {
+  background: #294033;
+  color: var(--fiber);
+}
+
+.macro-name {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.macro-card strong {
+  font-size: 25px;
+  letter-spacing: -0.7px;
+}
+
+.macro-card strong small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.macro-target {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.protein-fill { background: var(--protein); }
+.carbs-fill { background: var(--carbs); }
+.fats-fill { background: var(--fats); }
+.fiber-fill { background: var(--fiber); }
+
+/* MEALS */
+
+.meals-heading {
+  margin-top: 34px;
+}
+
+.text-button {
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 0;
+}
+
+.meal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.meal-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+.meal-emoji {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--surface-light);
+  border-radius: 12px;
+  color: var(--primary);
+  font-size: 19px;
+}
+
+.meal-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.meal-info strong {
+  font-size: 13px;
+}
+
+.meal-info span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.meal-action {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* BUTTONS */
+
+.primary-button {
+  background: var(--primary);
+  color: #142019;
+  border: 0;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 15px;
+  transition: background 0.2s ease;
+}
+
+.primary-button:hover {
+  background: #B2D7BD;
+}
+
+.add-meal-button {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.add-meal-button span {
+  font-size: 18px;
+  margin-right: 6px;
+}
+
+.secondary-button {
+  background: var(--surface-light);
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 15px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* WATER */
+
+.water-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 19px;
+  margin-top: 25px;
+}
+
+.water-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.water-emoji {
+  font-size: 24px;
+  color: var(--protein);
+}
+
+.water-numbers {
+  margin: 19px 0;
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.water-numbers strong {
+  font-size: 25px;
+}
+
+.water-numbers span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.water-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.water-actions button {
+  flex: 1;
+}
+
+/* PLACEHOLDER PAGES */
+
+.placeholder-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 32px 24px;
+  text-align: center;
+  margin-top: 25px;
+}
+
+.placeholder-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 20px;
+  border-radius: 18px;
+  background: #294033;
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+
+.placeholder-card h2 {
+  margin-bottom: 12px;
+}
+
+.placeholder-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.coming-label {
+  display: inline-block;
+  color: var(--primary);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  background: #294033;
+  padding: 8px 12px;
+  border-radius: 20px;
+}
+
+/* PROFILO E OBIETTIVI */
+
+.goals-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.settings-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-section h2 {
+  margin-bottom: 5px;
+}
+
+.settings-section label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.settings-section input {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 16px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.settings-section input:focus {
+  border-color: var(--primary);
+}
+
+.settings-section input::-webkit-inner-spin-button,
+.settings-section input::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+.save-goals {
+  width: 100%;
+  margin-top: 5px;
+}
+
+.goals-message {
+  color: var(--primary);
+  font-size: 12px;
+  text-align: center;
+  min-height: 18px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 760px;
+  min-height: 78px;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: rgba(25, 33, 29, 0.97);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(15px);
+  z-index: 10;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 55px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+  flex: 1;
+}
+
+.nav-icon {
+  font-size: 23px;
+  line-height: 1;
+}
+
+.nav-item.active {
+  color: var(--primary);
+}
+
+.nav-item.active .nav-icon {
+  transform: translateY(-2px);
+}
+
+/* DESKTOP */
+
+@media (min-width: 761px) {
+  .app-shell {
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+
+  .main-content {
+    padding: 40px 38px;
+  }
+
+  .bottom-nav {
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+  .main-content {
+    padding: 25px 16px;
+  }
+
+  .calorie-card {
+    padding: 18px;
+  }
+
+  .calorie-numbers strong {
+    font-size: 42px;
+  }
+
+  .small-muted {
+    font-size: 9px;
+  }
+
+  .nav-item {
+    min-width: 0;
+    font-size: 8px;
+  }
+}
+
+
+/* =====================================
+   PASTI PREFERITI
+===================================== */
+
+#favorite-meals-section {
+  margin-top: 32px;
+}
+
+#favorite-meals-section h2 {
+  margin-bottom: 8px;
+}
+
+/* FORM */
+
+#favorite-meal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  animation: appear 0.25s ease;
+}
+
+#favorite-meal-form[hidden] {
+  display: none !important;
+}
+
+#favorite-meal-form label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#favorite-meal-form input,
+#favorite-meal-form select {
+  width: 100%;
+  min-width: 0;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s ease;
+}
+
+#favorite-meal-form input:focus,
+#favorite-meal-form select:focus {
+  border-color: var(--primary);
+}
+
+#favorite-meal-form input::placeholder {
+  color: var(--muted);
+}
+
+/* INGREDIENTI */
+
+#favorite-ingredients-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+#favorite-ingredients-list > * {
+  padding: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+#favorite-ingredients-list button {
+  background: transparent;
+  border: 0;
+  color: #E18D8D;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px;
+  cursor: pointer;
+}
+
+/* ANTEPRIMA NUTRIZIONALE */
+
+#favorite-meal-form [id^="favorite-total-"] {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+#favorite-meal-form [id^="favorite-total-"] {
+  font-size: 15px;
+}
+
+/* PULSANTI FORM */
+
+#favorite-meal-form button {
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#favorite-meal-form button:hover {
+  opacity: 0.85;
+}
+
+#favorite-meal-form button:active {
+  transform: scale(0.98);
+}
+
+/* LISTA PASTI SALVATI */
+
+#favorite-meals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+#favorite-meals-list > * {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  animation: appear 0.2s ease;
+}
+
+#favorite-meals-list button {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+#favorite-meals-list button:hover {
+  opacity: 0.75;
+}
+
+/* CONTATORE */
+
+#favorite-meal-count {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 380px) {
+  #favorite-meal-form {
+    padding: 15px;
+  }
+
+  #favorite-meals-list > * {
+    padding: 13px;
+  }
+}
+
+
+/* =====================================
+   DATABASE ALIMENTARE
+===================================== */
+
+.food-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0 16px;
+  height: 52px;
+  margin-bottom: 15px;
+}
+
+.food-search > span {
+  color: var(--muted);
+  font-size: 23px;
+}
+
+.food-search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.food-search input::placeholder {
+  color: var(--muted);
+}
+
+.food-form[hidden] {
+  display: none !important;
+}
+
+.food-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+  animation: appear 0.25s ease;
+}
+
+.food-form select {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 14px;
+  outline: none;
+}
+
+.food-form select:focus {
+  border-color: var(--primary);
+}
+
+.food-form input:focus {
+  border-color: var(--primary);
+}
+
+.cancel-food {
+  width: 100%;
+  padding: 14px;
+}
+
+/* LISTA ALIMENTI */
+
+.food-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.food-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 17px;
+  animation: appear 0.2s ease;
+}
+
+.food-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.food-card-heading h3 {
+  font-size: 15px;
+  font-weight: 750;
+  margin-bottom: 5px;
+}
+
+.food-category {
+  color: var(--primary);
+  font-size: 10px;
+}
+
+.food-calories {
+  color: var(--primary);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.food-values {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 13px;
+  background: var(--bg);
+  border-radius: 12px;
+}
+
+.food-nutrient {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.food-nutrient span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.food-nutrient strong {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.food-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.food-card-footer > span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.food-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.food-actions button {
+  background: transparent;
+  border: 0;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 0;
+}
+
+.food-edit {
+  color: var(--primary);
+}
+
+.food-delete {
+  color: #E18D8D;
+}
+
+.food-actions button:hover {
+  opacity: 0.75;
+}
+
+@media (max-width: 380px) {
+  .food-card {
+    padding: 14px;
+  }
+
+  .food-card-heading {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+
+/* SELETTORE CATEGORIA PASTO PREFERITO */
+
+.favorite-register-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.favorite-register-panel label {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.favorite-register-select {
+  width: 100%;
+  padding: 13px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.favorite-register-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.favorite-register-message {
+  color: #E18D8D;
+  font-size: 12px;
+}
+
+.favorite-register-panel button {
+  cursor: pointer;
+}
