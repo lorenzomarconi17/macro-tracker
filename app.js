@@ -133,12 +133,22 @@ if (!Number.isFinite(waterConsumed) || waterConsumed < 0) {
    6. AGGIORNAMENTO DASHBOARD
 ===================================== */
 
+
 function updateDashboard() {
+
+  // FORMATTAZIONE NUMERI
+  // Massimo 2 cifre decimali, con virgola italiana
+
+  const formatDisplayNumber = (value) =>
+    Number(value).toLocaleString("it-IT", {
+      maximumFractionDigits: 2
+    });
+
 
   // CALORIE
 
   document.getElementById("calories-consumed").textContent =
-    consumed.calories.toLocaleString("it-IT");
+    formatDisplayNumber(consumed.calories);
 
   document.getElementById("calories-target").textContent =
     goals.calories.toLocaleString("it-IT");
@@ -160,7 +170,7 @@ function updateDashboard() {
   );
 
   document.getElementById("calories-remaining").textContent =
-    remaining.toLocaleString("it-IT") + " kcal rimanenti";
+    formatDisplayNumber(remaining) + " kcal rimanenti";
 
 
   // MACRONUTRIENTI
@@ -195,7 +205,7 @@ function updateDashboard() {
   macros.forEach(macro => {
 
     document.getElementById(macro.consumedId).innerHTML =
-      consumed[macro.key] + " <small>g</small>";
+      formatDisplayNumber(consumed[macro.key]) + " <small>g</small>";
 
     document.getElementById(macro.targetId).textContent =
       goals[macro.key];
@@ -218,7 +228,6 @@ function updateDashboard() {
   document.getElementById("water-target").textContent =
     goals.water.toLocaleString("it-IT");
 }
-
 
 /* =====================================
    7. MODIFICA OBIETTIVI
